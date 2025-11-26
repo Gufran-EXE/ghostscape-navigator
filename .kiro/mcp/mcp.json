@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "http-fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [],
+      "description": "Generic HTTP fetch server for testing web scraping and page analysis. Use this to quickly fetch sample webpages during development of the AI analysis features, test different HTML structures, or validate the Cheerio parsing logic without hitting rate limits."
+    },
+    "brave-search": {
+      "command": "uvx",
+      "args": ["mcp-server-brave-search"],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [],
+      "description": "Web search capability for looking up documentation, examples, and debugging resources. Useful when implementing new AI features (e.g., searching for 'OpenAI GPT-3.5 best practices for summarization'), finding Halloween-themed content to test spookify mode, or researching ad detection patterns for the Ad Ghosting feature."
+    }
+  }
+}

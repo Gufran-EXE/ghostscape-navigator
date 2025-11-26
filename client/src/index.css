@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0514 50%, #000000 100%);
+  color: #39ff14;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Vignette effect */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ensure content is above overlays */
+#root {
+  position: relative;
+  z-index: 2;
+}
+
+@layer utilities {
+  .retro-border {
+    border: 3px solid #39ff14;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.6), inset 0 0 15px rgba(57, 255, 20, 0.1);
+  }
+  
+  .neon-glow {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor, 0 0 60px currentColor;
+  }
+  
+  .neon-glow-strong {
+    text-shadow: 0 0 15px currentColor, 0 0 30px currentColor, 0 0 50px currentColor, 0 0 80px currentColor;
+    filter: brightness(1.2);
+  }
+  
+  .neon-glow-hover {
+    transition: all 0.3s ease;
+  }
+  
+  .neon-glow-hover:hover {
+    text-shadow: 0 0 15px currentColor, 0 0 30px currentColor, 0 0 50px currentColor;
+    box-shadow: 0 0 20px currentColor, inset 0 0 10px currentColor;
+    transform: scale(1.02);
+  }
+  
+  .ghost-cursor {
+    cursor: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='0' y='24' font-size='24'%3E👻%3C/text%3E%3C/svg%3E"), auto;
+  }
+  
+  .haunted-card {
+    background: linear-gradient(135deg, rgba(10, 10, 10, 0.9) 0%, rgba(26, 10, 46, 0.6) 100%);
+    border: 2px solid;
+    box-shadow: 0 0 20px currentColor, inset 0 0 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+  }
+  
+  .haunted-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px currentColor, inset 0 0 20px rgba(0, 0, 0, 0.5);
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+  
+  .animate-wobble {
+    animation: wobble 0.5s ease-in-out;
+  }
+  
+  .animate-wobble-hover:hover {
+    animation: wobble 0.5s ease-in-out;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+  
+  .animate-jitter {
+    animation: jitter 0.3s ease-in-out infinite;
+  }
+  
+  .fog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, 
+      rgba(107, 33, 168, 0.1) 0%, 
+      transparent 25%, 
+      rgba(57, 255, 20, 0.05) 50%, 
+      transparent 75%, 
+      rgba(255, 102, 0, 0.1) 100%);
+    pointer-events: none;
+    z-index: 9999;
+    animation: fog-drift 10s ease-in-out infinite;
+    opacity: 0.3;
+  }
+  
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+  
+  @keyframes wobble {
+    0%, 100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-2deg);
+    }
+    75% {
+      transform: rotate(2deg);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  @keyframes glow-pulse {
+    0%, 100% {
+      filter: brightness(1) drop-shadow(0 0 10px currentColor);
+    }
+    50% {
+      filter: brightness(1.3) drop-shadow(0 0 20px currentColor);
+    }
+  }
+  
+  @keyframes jitter {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(-1px, 1px) rotate(-0.5deg);
+    }
+    50% {
+      transform: translate(1px, -1px) rotate(0.5deg);
+    }
+    75% {
+      transform: translate(-1px, -1px) rotate(-0.5deg);
+    }
+  }
+  
+  @keyframes fog-drift {
+    0%, 100% {
+      transform: translateX(0) translateY(0);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translateX(20px) translateY(-20px);
+      opacity: 0.5;
+    }
+  }
+}

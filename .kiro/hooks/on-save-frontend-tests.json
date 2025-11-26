@@ -1,0 +1,13 @@
+{
+  "name": "Frontend Tests on Save",
+  "description": "Run Vitest tests when frontend files are saved and display spooky results",
+  "trigger": {
+    "type": "onSave",
+    "filePattern": "client/src/**/*.{ts,tsx}"
+  },
+  "action": {
+    "type": "command",
+    "command": "npm test 2>&1 | tee /dev/tty | awk 'BEGIN {passed=0; failed=0; failures=\"\"} /Test Files.*passed/ {match($0, /([0-9]+) passed/, p); passed=p[1]} /Test Files.*failed/ {match($0, /([0-9]+) failed/, f); failed=f[1]} /FAIL/ && /test/ {failures=failures\"\\n  - \"$0} END {print \"\\n👻 TEST RITUAL COMPLETE 👻\"; if(failed>0) {print \"\\n🎃 Tests Passed: \"passed; print \"💀 Tests Failed: \"failed; print \"\\n🕸️ Failed Tests:\"failures; print \"\\n👻 Tests failed after this save. The spirits suggest checking your recent changes.\"} else if(passed>0) {print \"\\n✨ All \"passed\" tests passed! The spirits are pleased. ✨\"} else {print \"\\n🕸️ The testing ritual could not be completed. Check your config.\"}}'"
+  },
+  "enabled": true
+}

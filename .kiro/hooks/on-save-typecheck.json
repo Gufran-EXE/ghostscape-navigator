@@ -1,0 +1,13 @@
+{
+  "name": "TypeCheck on Save",
+  "description": "Run TypeScript type checking when React components are saved",
+  "trigger": {
+    "type": "onSave",
+    "filePattern": "**/*.{ts,tsx}"
+  },
+  "action": {
+    "type": "command",
+    "command": "npm run typecheck"
+  },
+  "enabled": true
+}
